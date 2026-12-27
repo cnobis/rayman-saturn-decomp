@@ -1,0 +1,2 @@
+# Scripts with CRLF line ends don't run in the container.
+* text=auto eol=lf

@@ -1,0 +1,344 @@
+program	start	end	source	flags
+main	06010000	0601002C	src/console/entry.c
+main	0601002C	060101CC	src/game/play_movie.c
+main	060101CC	06010314	src/console/vblank.c
+main	06010314	06010418	src/console/slave_cpu_start.c
+main	060106B0	060107A4	src/graphics/layers_on_off.c
+main	060107A4	060109D4	src/loading/sprite_palettes.c
+main	060109D4	06010A5C	src/game/run_screen.c
+main	06010A5C	06010E38	src/graphics/fades.c
+main	06010E38	06010EAC	src/text/number_to_text.c
+main	06010EAC	06011504	src/graphics/picture_layers.c
+main	06011504	06011850	src/game/button_sequences.c
+main	06011850	06011944	src/console/leave_or_reset.c
+main	06011944	06011AAC	src/effects/light_flash.c
+main	06011AAC	06012058	src/menus/front_end_screens.c
+main	06012E18	06012EA8	src/graphics/back_color.c
+main	06012EA8	06013F20	src/game/level_loop.c
+main	06013F20	060144E8	src/game/main_loop.c
+main	060144E8	060148E8	src/loading/disc_files.c
+main	060148E8	060153E0	src/loading/world_files.c
+main	060153E0	06015790	src/objects/targets.c
+main	06015790	06015B28	src/graphics/world_sprites.c
+main	06015B28	06015E1C	src/graphics/draw_lists.c
+main	06015E1C	060162B0	src/graphics/vignette.c
+main	060162B0	06016838	src/graphics/sprites.c
+main	06016838	060174BC	src/graphics/object_parts.c
+main	060174BC	06017C1C	src/graphics/status_display.c
+main	06017C1C	06017CB8	src/world_map/dotted_path.c
+main	06017CB8	06018098	src/graphics/objects_draw.c
+main	06018098	06018BC0	src/effects/drifting_dots_draw.c
+main	06018BC0	06018CA8	src/effects/particles_draw.c
+main	06018CA8	060195A0	src/text/draw.c
+main	060195A0	06019788	src/world_map/frame.c
+main	06019788	060199A0	src/player/swing_line.c
+main	060199A0	06019B48	src/text/level_lines_draw.c
+main	06019B48	0601B438	src/graphics/background_sprites.c
+main	0601B438	0601BCD0	src/menus/screen_details.c
+main	0601BCD0	0601BD64	src/game/demo_texts.c
+main	0601BD64	0601BEB4	src/menus/background_slide.c
+main	0601BEB4	0601CBA8	src/enemies/beetle.c
+main	0601CBA8	0601CD78	src/sound/music_pieces.c
+main	0601CD78	0601CF1C	src/level/saved_objects.c
+main	0601CF1C	0601D2EC	src/objects/follow_part.c
+main	0601D2EC	0601D780	src/game/arithmetic.c
+main	0601D780	0601E14C	src/objects/basics.c
+main	0601E14C	0601EB24	src/objects/tiles_at_feet.c
+main	0601EB24	0601F380	src/objects/changes.c
+main	0601F380	0601F794	src/text/layout.c
+main	0601F794	0601FB78	src/graphics/dotted_line.c
+main	0601FB78	0601FC04	src/game/new_game_defaults.c
+main	0601FC04	0601FE58	src/player/abilities.c
+main	0601FE58	0602077C	src/bosses/spiked_ball_juggler.c
+main	0602077C	06020D58	src/bosses/mr_stone_pendulum.c
+main	06020D58	06021B3C	src/bosses/mr_stone_shots.c
+main	06021B3C	060229D0	src/bosses/mr_stone.c
+main	060229D0	06023B90	src/bosses/mr_stone_walking.c
+main	06023B90	06024174	src/enemies/dark_creature.c
+main	06024174	06025174	src/objects/ground_and_walls.c
+main	06025174	060268EC	src/objects/hit_boxes.c
+main	060268EC	060270E8	src/platforms/surfaces.c
+main	060270E8	060286B4	src/player/fist_hits.c
+main	060286B4	06028D20	src/player/hurt.c
+main	06028D20	060294EC	src/objects/notice_player.c
+main	060294EC	0602A918	src/player/touch_objects.c
+main	0602A918	0602AE6C	src/objects/contacts.c
+main	0602AE6C	0602B7FC	src/enemies/scripted_walkers.c
+main	0602B7FC	0602BB38	src/objects/script_commands.c
+main	0602BB38	0602BCC4	src/enemies/hot_rocks.c
+main	0602BCC4	0602C528	src/platforms/cymbals.c
+main	0602C528	0602C740	src/enemies/stalk_creature.c
+main	0602C740	0602D6FC	src/enemies/insects.c
+main	0602D6FC	0602D964	src/enemies/eyes.c
+main	0602D964	0602DC3C	src/enemies/drumstick.c
+main	0602DC3C	0602E178	src/enemies/flying_clowns.c
+main	0602E178	0602E318	src/enemies/cloud_shot.c
+main	0602E318	0602E7D4	src/platforms/maraca.c
+main	0602E7D4	0602E8B4	src/enemies/rain_cloud.c
+main	0602E8B4	0602EB34	src/platforms/ridden_moskito.c
+main	0602EB34	0602ECF4	src/enemies/drum_and_peppers.c
+main	0602ECF4	0602F1F4	src/platforms/water.c
+main	0602F1F4	0602F874	src/friends/fairy.c
+main	0602F874	0602FCE0	src/enemies/stone_guard.c
+main	0602FCE0	0602FEBC	src/platforms/pencil_waves.c
+main	0602FEBC	06030220	src/enemies/turning_fish.c
+main	06030220	060305D4	src/enemies/player_echo.c
+main	060305D4	0603085C	src/platforms/ridden_pan.c
+main	0603085C	06030BB0	src/platforms/roped_slab.c
+main	06030BB0	06030C94	src/effects/sparkle_on_object.c
+main	06030C94	06030D58	src/friends/joe_sign.c
+main	06030D58	06030F78	src/enemies/pirate_ship.c
+main	06030F78	060310E8	src/friends/joe.c
+main	060310E8	06031214	src/enemies/water_ball.c
+main	06031214	060313FC	src/platforms/plums.c
+main	060313FC	060314F0	src/friends/musician.c
+main	060314F0	0603157C	src/enemies/hazards.c
+main	06031590	06031A28	src/saves/pack.c
+main	06031A28	0603329C	src/bosses/last_fight.c
+main	0603329C	06033454	src/menus/continue_screen.c
+main	06033454	060335AC	src/menus/number_screen.c
+main	060335AC	06033A8C	src/world_map/screen.c
+main	06033A8C	06033CF8	src/text/line_pairs.c
+main	06033CF8	06033F70	src/game/ending.c
+main	06033F70	06034224	src/game/demo.c
+main	06034224	06034480	src/menus/start_screen.c
+main	06034480	06034C40	src/loading/still_pictures.c
+main	06034C40	06034D34	src/world_map/background.c
+main	06034D34	06035298	src/loading/enter_world.c
+main	06035298	06035790	src/game/ending_pictures.c
+main	06035790	060357FC	src/menus/title_screen.c
+main	060357FC	06035DBC	src/transitions/cells.c
+main	06035DBC	060369E4	src/transitions/pieces.c
+main	060369E4	06038B04	src/transitions/picture.c
+main	06038B04	0603A3D0	src/transitions/moves_2_to_14.c
+main	0603A3D0	0603B27C	src/transitions/moves_15_to_18.c
+main	0603B27C	0603BE4C	src/enemies/cannon_helmet.c
+main	0603BE4C	0603D368	src/bosses/last_fight_mixed_rounds.c
+main	0603D368	0603EB28	src/bosses/last_fight_trails.c
+main	0603EB28	0603ECEC	src/loading/level_data.c
+main	0603ECEC	0603F888	src/console/pad.c
+main	0603F888	0603F8FC	src/console/low_ram_slots.c
+main	0603F8FC	0603FF00	src/graphics/layer_maps.c
+main	0603FF00	06041908	src/camera/tile_scroll.c
+main	06041908	06042328	src/saves/device_checks.c
+main	06042328	0604325C	src/menus/menu_screens.c
+main	0604325C	060436AC	src/menus/start_menu.c
+main	060436AC	06044284	src/menus/save_menu.c
+main	06044284	06044E5C	src/menus/options_menu.c
+main	06044E5C	0604542C	src/bosses/space_mama_arena.c
+main	0604542C	06046800	src/bosses/space_mama_commands.c
+main	06046800	06047080	src/bosses/space_mama.c
+main	06047080	06047948	src/sound/cd_music.c
+main	06047948	06049004	src/bosses/moskito.c
+main	06049004	060493CC	src/level/clock.c
+main	060493CC	060496B0	src/camera/camera.c
+main	060496B0	06049808	src/effects/dust.c
+main	06049808	0604B2B0	src/objects/setup.c
+main	0604B2B0	0604B3EC	src/objects/speed.c
+main	0604B3EC	0604BB50	src/objects/in_play.c
+main	0604BB50	0604C04C	src/objects/step.c
+main	0604C04C	0604C944	src/objects/bounce.c
+main	0604C944	0604D740	src/objects/fall.c
+main	0604D740	0604DA50	src/objects/move.c
+main	0604DA50	0604E5B4	src/objects/react_to_player.c
+main	0604E5B4	0604EEC0	src/objects/update.c
+main	0604EEC0	0604F6E8	src/objects/active_objects.c
+main	0604F6E8	0605030C	src/player/move.c
+main	0605030C	060503F8	src/graphics/status_digits.c
+main	060503F8	06050868	src/objects/linked_groups.c
+main	06050868	06050C24	src/player/start.c
+main	06050C24	06051E5C	src/player/modes.c
+main	06051E5C	06052084	src/camera/forced_scroll.c
+main	06052084	060523DC	src/level/time_result.c
+main	060523DC	06052C88	src/level/begin_and_end.c
+main	06052C88	0605328C	src/player/update.c
+main	0605328C	06053890	src/player/forms.c
+main	06053890	060541A0	src/enemies/pirate.c
+main	060541A0	06054B44	src/objects/script.c
+main	06054B44	06055060	src/enemies/pan_flyers.c
+main	06055060	06055DFC	src/platforms/reactions.c
+main	06055DFC	060569A0	src/bosses/viking_rounds.c
+main	060569A0	06057948	src/bosses/viking_knives.c
+main	06057948	06058434	src/bosses/viking.c
+main	06058434	06058F08	src/player/fist.c
+main	06058F08	0605968C	src/world_map/places.c
+main	0605968C	06059AF4	src/world_map/place_names.c
+main	06059AF4	0605A6B4	src/world_map/walk.c
+main	0605A6B4	0605A820	src/game/new_game.c
+main	0605A820	0605AAD0	src/menus/button_config.c
+main	0605AAD0	0605B48C	src/menus/continue_countdown.c
+main	0605B48C	0605C330	src/text/screens.c
+main	0605C330	0605C690	src/menus/start_screen_object.c
+main	0605C690	0605C93C	src/player/climb.c
+main	0605C93C	0605D234	src/player/platform.c
+main	0605D234	0605D6B8	src/player/jump.c
+main	0605D6B8	0605DE60	src/player/ground.c
+main	0605DE60	0605E1F0	src/player/helicopter.c
+main	0605E1F0	0605E708	src/player/ledge.c
+main	0605E708	0605FAC4	src/player/pad.c
+main	0605FAC4	060601E4	src/player/swing.c
+main	060601E4	06060A78	src/player/air.c
+main	06060A78	06060F68	src/player/death.c
+main	06060F68	06061340	src/player/blocked_by_objects.c
+main	06061340	060617E8	src/player/record_and_slide.c
+main	060617E8	060620EC	src/sound/voices.c
+main	060620EC	06063814	src/sound/play.c
+main	06063814	06064110	src/level/checkpoint.c
+main	06064110	06064248	src/objects/done_bits.c
+main	06064248	06065538	src/saves/file.c
+main	06065538	060661CC	src/bosses/mr_sax_notes.c
+main	060661CC	0606780C	src/bosses/mr_sax.c
+main	0606780C	06068E08	src/bosses/mr_skops.c
+main	06068E08	060696E4	src/console/slave_cpu_jobs.c
+main	060696E4	0606984C	src/level/timed_level.c
+main	0606984C	06069900	src/friends/cage_opened.c
+main	06069900	0606A490	src/level/exits.c
+main	0606A490	0606AA18	src/friends/magician.c
+main	0606AA18	0606AF24	src/enemies/leaping_fish.c
+main	0606AF24	0606C35C	src/enemies/throwers.c
+main	0606C35C	0606C454	src/platforms/call_nearest.c
+main	0606C454	0606C74C	src/friends/seeds.c
+main	0606C74C	0606D2A8	src/enemies/attacks.c
+main	0606D2A8	0606D648	src/effects/bursts.c
+main	0606D648	0606D9D0	src/effects/sparkles.c
+main	0606D9D0	0606E494	src/effects/drifting_dots_move.c
+main	0606E494	0606E750	src/enemies/lightning.c
+main	0606E750	0606EB24	src/enemies/fist_reactions.c
+main	0606EB24	0606ED44	src/effects/particles_move.c
+main	0606ED44	0606EDB8	src/platforms/cymbals_start.c
+main	0606EDB8	0606F138	src/friends/cage_and_seal.c
+main	0606F138	0606F4EC	src/effects/firefly.c
+main	0606F4EC	0606F510	src/level/finish.c
+main	0606F510	060703E8	src/text/level_lines.c
+main	060703E8	06070534	src/platforms/roped_slab_weight.c
+main	06070534	06070660	src/platforms/water_height.c
+main	06070660	06070828	src/friends/potion_and_dust.c
+main	06070828	0607089C	src/player/pending_gains.c
+main	0607089C	06070D54	src/platforms/saucer.c
+main	06070D54	06072104	src/bosses/last_fight_backdrop.c
+main	06072104	0607262C	src/effects/spiral.c
+main	0607262C	060729B0	src/lib/sega_cd/basic_commands.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	060729B0	060737D4	src/lib/sega_file/file_calls.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	060737D4	0607414C	src/lib/sega_file/file_work.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	0607414C	0607429C	src/lib/sega_cd/play_commands.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	0607429C	060743C4	src/lib/sega_cd/command_send.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	060743C4	06074660	src/lib/sega_cd/registers.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	06074660	06074B54	src/lib/sega_file/disc_file_reader.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	06074B54	06075348	src/lib/sega_file/disc_file.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	06075348	06075B34	src/lib/sega_file/memory_file.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	06075B34	060768B4	src/lib/sega_file/directory.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	060768B4	060773F0	src/lib/sega_cd/requests.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	060773F0	060781DC	src/lib/sega_cd/jobs.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	060781DC	06078A64	src/lib/sega_file/file_transfer.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	06078A64	06078B2C	src/lib/sega_file/transfer_source.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	06078B2C	06079208	src/lib/sega_cd/data_commands.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	06079208	06079474	src/lib/sega_cd/buffer_commands.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	06079474	06079514	src/lib/sega_cd/connection_commands.c	-O -m2 -fcall-saved-mach -fcall-saved-macl -mearly
+main	06079514	0607AA60	src/lib/sega_pad/pad_ports.c	-O -m2
+main	0607AA60	0607AD2C	src/lib/sega_vdp/frame_change.c	-O -m2
+main	0607AD2C	0607B3C0	src/lib/sega_vdp/vdp2_layers.c	-O -m2
+main	0607B3C0	0607B6B0	src/lib/sega_vdp/vdp2_transfer.c	-O -m2
+main	0607B6B0	0607B938	src/lib/sega_vdp/vdp2_screen.c	-O -m2
+main	0607B938	0607BBF8	src/lib/sega_vdp/vdp2_priorities.c	-O -m2
+main	0607BBF8	0607BDD8	src/lib/sega_vdp/vdp2_color_banks.c	-O -m2
+main	0607BDD8	0607C380	src/lib/sega_vdp/vdp2_memory_setup.c	-O -m2
+main	0607C380	0607CD18	src/lib/sega_vdp/vdp2_layer_setup.c	-O -m2
+main	0607CD18	0607E128	src/lib/sega_vdp/vdp2_color_calculation.c	-O -m2
+main	0607E128	0607E2E0	src/lib/sega_vdp/vdp2_color_offset.c	-O -m2
+main	0607E2E0	0607E418	src/lib/sega_vdp/vdp2_window.c	-O -m2
+main	0607E418	0607E698	src/lib/sega_vdp/vdp2_line_scroll.c	-O -m2
+main	0607E698	0607FA44	src/lib/sega_vdp/vdp2_rotation.c	-O -m2
+main	0607FA44	0607FCB0	src/lib/sega_vdp/vdp2_layer_color_bank.c	-O -m2
+main	0607FCB0	0607FE00	src/lib/sega_vdp/vdp2_window_bits.c	-O -m2
+main	0607FE00	060800C4	src/lib/sega_vdp/vdp1_mode.c	-O -m2
+main	06080710	060807A0	src/lib/gcc/global_constructors.c	-O2 -m1 -fno-omit-frame-pointer
+main	06080894	0608192C	src/lib/gcc/soft_double.c	-O2 -m1 -fno-omit-frame-pointer
+main	06081BC0	0608275C	src/lib/gcc/soft_float.c	-O2 -m1 -fno-omit-frame-pointer
+main	0608275C	0608289C	src/lib/gcc/long_long_multiply.c	-O2 -m1 -fno-omit-frame-pointer
+main	06082974	060829B8	src/lib/libc/string_copy.c	-O2 -m1 -fno-omit-frame-pointer
+main	060829B8	06082A40	src/lib/libc/random.c	-O2 -m1 -fno-omit-frame-pointer
+main	06082A40	06082A6A	src/lib/libc/strcmp.c	-O2 -m1 -fno-omit-frame-pointer
+main	06082A6C	06082A8E	src/lib/libc/memcpy.c	-O2 -m1 -fno-omit-frame-pointer
+main	06082A90	06082AAE	src/lib/libc/strlen.c	-O2 -m1 -fno-omit-frame-pointer
+main	06082AB0	06082B0C	src/lib/libc/memset.c	-O2 -m1 -fno-omit-frame-pointer
+main	06082B0C	06082BBC	src/lib/libc/sprintf.c	-O2 -m1 -fno-omit-frame-pointer
+main	06082BBC	06082C04	src/lib/libc/memmove.c	-O2 -m1 -fno-omit-frame-pointer
+main	06082C04	06082C32	src/lib/libc/memcmp.c	-O2 -m1 -fno-omit-frame-pointer
+main	06082C34	06082CA8	src/lib/libc/string_counted.c	-O2 -m1 -fno-omit-frame-pointer
+main	06082CA8	06082DF0	src/lib/libc/library_state.c	-O2 -m1 -fno-omit-frame-pointer
+main	06082DF0	06083A38	src/lib/libc/printf.c	-O2 -m1 -fno-omit-frame-pointer
+main	06083A38	06083D38	src/lib/libc/malloc.c	-O2 -m1 -fno-omit-frame-pointer
+main	06083D38	06083FE4	src/lib/libc/streams.c	-O2 -m1 -fno-omit-frame-pointer
+main	06083FE4	0608457C	src/lib/libc/printf_digits.c	-O2 -m1 -fno-omit-frame-pointer
+main	0608457C	06084CA4	src/lib/libc/printf_double.c	-O2 -m1 -fno-omit-frame-pointer
+main	06084CA4	06084F58	src/lib/libc/stream_io.c	-O2 -m1 -fno-omit-frame-pointer
+main	06084F58	0608527C	src/lib/libc/stream_write.c	-O2 -m1 -fno-omit-frame-pointer
+main	0608527C	060867E0	src/lib/libc/double_to_digits.c	-O2 -m1 -fno-omit-frame-pointer
+main	060867E0	060874A8	src/lib/libc/bigint.c	-O2 -m1 -fno-omit-frame-pointer
+main	060874A8	06087868	src/lib/libc/system_calls.c	-O2 -m1 -fno-omit-frame-pointer
+main	06087868	06088314	src/lib/libc/printf_plain.c	-O2 -m1 -fno-omit-frame-pointer
+main	06088314	060883E8	src/lib/libc/stream_prepare_write.c	-O2 -m1 -fno-omit-frame-pointer
+main	060883E8	06088458	src/lib/libc/memchr_and_calloc.c	-O2 -m1 -fno-omit-frame-pointer
+main	0608846C	06088490	src/lib/libc/abort.c	-O2 -m1 -fno-omit-frame-pointer
+main	06088490	060885B0	src/lib/libc/stream_buffer.c	-O2 -m1 -fno-omit-frame-pointer
+main	060885B0	06088688	src/lib/libc/signals.c	-O2 -m1 -fno-omit-frame-pointer
+main	06088688	06089220	src/lib/gcc/long_long_divide.c	-O2 -m1 -fno-omit-frame-pointer
+cpk	0024B000	0024B028	src/movie/entry.c	-m2
+cpk	0024B028	0024B760	src/movie/player.c	-O -m2
+cpk	002508C8	00251624	src/lib/sega_stream/stream_open.c	-O -m2
+cpk	00251624	00251F10	src/lib/sega_stream/stream_settings.c	-O -m2
+cpk	00251F10	00252814	src/lib/sega_stream/stream_group_play.c	-O -m2
+cpk	00252814	00252FB4	src/lib/sega_stream/stream_step.c	-O -m2
+cpk	00252FB4	0025335C	src/lib/sega_stream/stream_drive.c	-O -m2
+cpk	0025335C	002536C8	src/lib/sega_stream/stream_target.c	-O -m2
+cpk	002536C8	002544DC	src/lib/sega_file/file_calls.c	-O -m2
+cpk	002544DC	00254D8C	src/lib/sega_file/file_work.c	-O -m2
+cpk	00254D8C	002558D0	src/lib/sega_cd/requests.c	-O -m2
+cpk	002558D0	00256698	src/lib/sega_cd/jobs.c	-O -m2
+cpk	00256698	00256E4C	src/lib/sega_file/disc_file.c	-O -m2
+cpk	00256E4C	00257758	src/lib/sega_file/file_transfer.c	-O -m2
+cpk	00257758	0025783C	src/lib/sega_file/transfer_source.c	-O -m2
+cpk	0025783C	00257D80	src/lib/sega_file/disc_file_reader.c	-O -m2
+cpk	00257D80	0025863C	src/lib/sega_file/directory.c	-O -m2
+cpk	0025863C	002589D8	src/lib/sega_cd/basic_commands.c	-O -m2
+cpk	002589D8	00258C44	src/lib/sega_cd/buffer_commands.c	-O -m2
+cpk	00258C44	00258ED8	src/lib/sega_cd/registers.c	-O -m2
+cpk	00258ED8	002595B4	src/lib/sega_cd/data_commands.c	-O -m2
+cpk	002595B4	002596FC	src/lib/sega_cd/play_commands.c	-O -m2
+cpk	002596FC	0025979C	src/lib/sega_cd/connection_commands.c	-O -m2
+cpk	0025979C	002598D0	src/lib/sega_cd/command_send.c	-O -m2
+cpk	002598D0	0025A0AC	src/lib/sega_film/film.c	-O -m2
+cpk	0025A0AC	0025AACC	src/lib/sega_film/film_stream.c	-O -m2
+cpk	0025AACC	0025AF74	src/lib/sega_film/film_handles.c	-O -m2
+cpk	0025AF74	0025B0D0	src/lib/sega_film/film_ring.c	-O -m2
+cpk	0025B0D0	0025BB68	src/lib/sega_film/film_playback.c	-O -m2
+cpk	0025BB68	0025CA28	src/lib/sega_film/film_advance.c	-O -m2
+cpk	0025CA28	0025D648	src/lib/sega_film/film_time.c	-O -m2
+cpk	0025D648	0025E114	src/lib/sega_film/film_decode.c	-O -m2
+cpk	0025E19C	0025E2D4	src/lib/sega_film/memory_moves.c	-O -m2
+cpk	0025E2D4	0025EB10	src/lib/sega_film/film_sound.c	-O -m2
+cpk	0025F00C	002600D0	src/lib/sega_sound/sound_driver.c	-O -m2
+cpk	002600D0	00260190	src/lib/sega_cache/cache.c	-O -m2
+cpk	00260190	002616DC	src/lib/sega_pad/pad_ports.c	-O -m2
+cpk	002616DC	00261B60	src/lib/sega_dma/dma.c	-O -m2
+cpk	00261B60	00261E48	src/lib/sega_dma/dma_copy.c	-O -m2
+cpk	00261E48	00262114	src/lib/sega_vdp/frame_change.c	-O -m2
+cpk	00262114	002622CC	src/lib/sega_vdp/vdp2_color_offset.c	-O -m2
+cpk	002622CC	00262960	src/lib/sega_vdp/vdp2_layers.c	-O -m2
+cpk	00262960	00262C50	src/lib/sega_vdp/vdp2_transfer.c	-O -m2
+cpk	00262C50	00262ED0	src/lib/sega_vdp/vdp2_priorities.c	-O -m2
+cpk	00262ED0	00262F4C	src/lib/sega_vdp/vdp2_screen.c	-O -m2
+cpk	00262F4C	0026435C	src/lib/sega_vdp/vdp2_color_calculation.c	-O -m2
+cpk	0026435C	00265708	src/lib/sega_vdp/vdp2_rotation.c	-O -m2
+cpk	00265708	002657AC	src/lib/sega_vdp/vdp2_color_banks.c	-O -m2
+cpk	002657AC	00265848	src/lib/sega_vdp/vdp2_layer_color_bank.c	-O -m2
+cpk	00265848	00265B0C	src/lib/sega_vdp/vdp1_mode.c	-O -m2
+cpk	00266158	002661E8	src/lib/gcc/global_constructors.c	-O2 -m1 -fno-omit-frame-pointer
+cpk	002664C4	0026755C	src/lib/gcc/soft_double.c	-O2 -m1 -fno-omit-frame-pointer
+cpk	0026755C	0026769C	src/lib/gcc/long_long_multiply.c	-O2 -m1 -fno-omit-frame-pointer
+cpk	0026769C	00268238	src/lib/gcc/soft_float.c	-O2 -m1 -fno-omit-frame-pointer
+cpk	00268310	00268332	src/lib/libc/memcpy.c	-O2 -m1 -fno-omit-frame-pointer
+cpk	00268334	00268390	src/lib/libc/memset.c	-O2 -m1 -fno-omit-frame-pointer
+cpk	00268390	002683BE	src/lib/libc/memcmp.c	-O2 -m1 -fno-omit-frame-pointer
+cpk	002683C0	00268434	src/lib/libc/string_counted.c	-O2 -m1 -fno-omit-frame-pointer
+cpk	00268434	0026845E	src/lib/libc/strcmp.c	-O2 -m1 -fno-omit-frame-pointer

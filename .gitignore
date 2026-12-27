@@ -1,0 +1,13 @@
+# Game data and everything built from it
+/data
+/build
+*.bin
+*.iso
+*.cue
+*.elf
+*.o
+*.s
+*.S
+*.i
+__pycache__/
+.DS_Store

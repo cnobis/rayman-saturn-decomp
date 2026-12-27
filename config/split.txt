@@ -1,0 +1,111 @@
+# Corrections to what tools/program.py finds by itself. The format is explained there.
+
+main text 06010000 06089220
+cpk text 002508C8 0026845E
+
+# The bound is not next to the jump.
+main switch 06057D94 9
+
+# Read as code without these lines
+main data 06010314 06010316     # smpc_slave_commands
+main data 06014BF4 06014C48     # file and directory names
+main data 0601BD34 0601BD40     # the string of demo_draw_notice
+main data 0604325C 0604326E     # the strings of start_menu_begin
+main data 06043BC4 06043BC8     # save_name_start_text
+main data 06052084 060520BC     # the strings of time_result_screen_update
+main data 0605B48C 0605B85C     # the strings of text_pages_init
+main data 0605BB94 0605BCD8     # the strings of level_start_texts_init
+main data 06065260 06065278     # the format string of save_date_print
+main data 060781DC 0607823C     # transfer_sources and transfer_copiers
+cpk data 00256E4C 00256E7C      # transfer_copiers
+cpk data 0025C364 0025C368      # constant in front of film_sound_append_silence
+
+# Functions without a name that nothing leads to
+main code 06010210
+main code 060800EC
+main code 060800F4
+main code 060800FC
+main code 06080118
+main code 06080358
+main code 0608193C
+cpk code 00265B34
+cpk code 00265B3C
+cpk code 00265B44
+cpk code 00265B60
+cpk code 00265DA0
+
+main file 0608192C              # __movstr starts with the end of its loop
+cpk file 0025EB10               # after the padding of film_sound.c
+
+# Ends of the strings and tables in front of a function, so that INCLUDE_ASM can include them without it
+main file 0601003E
+main file 060100D2
+main file 0601014E
+main file 06010EFC
+main file 06011B48
+main file 06011F08
+main file 06012E1A
+main file 06012EF4
+main file 060149A8
+main file 06014B70
+main file 06014C48
+main file 06014E0C
+main file 060151EE
+main file 060152F8
+main file 06015396
+main file 06017C1E
+main file 0601B594
+main file 0601B7D4
+main file 0601B928
+main file 0601BCE6
+main file 0601BD40
+main file 0601F382
+main file 0603345C
+main file 06033610
+main file 060343C6
+main file 06034452
+main file 060345C4
+main file 060347B0
+main file 06034850
+main file 060349A4
+main file 06034D3E
+main file 06035230
+main file 060354E8
+main file 06035668
+main file 06038B0E
+main file 0603D4CC
+main file 060419AE
+main file 06041AAA
+main file 06042D5A
+main file 0604326E
+main file 06043BC8
+main file 06043FC6
+main file 0604716C
+main file 060472DA
+main file 060520BC
+main file 060597A0
+main file 0605AA2A
+main file 0605B85C
+main file 0605BCD8
+main file 0605C2B6
+main file 06061846
+main file 060645D0
+main file 06065278
+main file 0606FA14
+main file 06073B8E
+main file 060741A8
+main file 060742A4
+main file 0607823C
+main file 06083C9C
+main file 06086CE8
+main file 0608742C
+main file 060888D4
+cpk file 0025480A
+cpk file 00257788
+cpk file 0025960E
+cpk file 002597A4
+cpk file 0025AB80
+cpk file 0025AC0C
+cpk file 0025ACEE
+cpk file 0025B5FA
+cpk file 0025E3D4

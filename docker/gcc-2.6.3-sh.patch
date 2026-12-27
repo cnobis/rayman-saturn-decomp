@@ -1,0 +1,184 @@
+--- a/config/sh/sh.c
++++ b/config/sh/sh.c
+@@ -1424,13 +1424,15 @@
+ {
+   int i;
+   if (GET_CODE (XEXP (RTX, 1)) != CONST_INT)
+-    return 2;
++    return TARGET_EARLY ? 2 : 1;
+   i = INTVAL (XEXP (RTX, 1));
+   /* And can use the extend insns cheaply */
+   if (i == 0xff || i == 0xffff)
+-    return 2;
++    return TARGET_EARLY ? 2 : 1;
+   /* Any small constant is reasonably cheap - but requires r0 */
+   if (CONST_OK_FOR_I (i))
+-    return 3;
+-  return 5;
++    return TARGET_EARLY ? 3 : 2;
++  if (! TARGET_EARLY && CONST_OK_FOR_L (i))
++    return 2;
++  return TARGET_EARLY ? 5 : 3;
+ }
+@@ -1489,6 +1491,8 @@
+ 	 usage */
+       if (TARGET_SMALLCODE)
+ 	return 2;
++      if (! TARGET_EARLY)
++	return 3;
+       if (insn_cost > 5)
+ 	return 5;
+       return insn_cost;
+@@ -2365,7 +2369,9 @@
+     {
+       if (GET_CODE (op) == REG)
+ 	return (REGNO (op) != T_REG
+-		&& REGNO (op) != PR_REG);
++		&& REGNO (op) != PR_REG
++		&& (TARGET_EARLY || (REGNO (op) != MACH_REG
++				     && REGNO (op) != MACL_REG)));
+       return 1;
+     }
+   return 0;
+--- a/config/sh/sh.h
++++ b/config/sh/sh.h
+@@ -94,6 +94,7 @@
+ #define BSR_BIT   	(1<<26)
+ #define SHORTADDR_BIT   (1<<27)
+ #define PACKSTRUCT_BIT  (1<<28)
++#define EARLY_BIT	(1 << 30)
+ 
+ /* Nonzero if we should generate code using type 0 insns */
+ #define TARGET_SH0 (target_flags & SH0_BIT)
+@@ -158,6 +159,9 @@
+ #define TARGET_SHORTADDR	(target_flags & SHORTADDR_BIT)
+ #define TARGET_BSR		(target_flags & BSR_BIT)
+ 
++/* Nonzero if we should write the code of the compiler before 1995.  */
++#define TARGET_EARLY (target_flags & EARLY_BIT)
++
+ /* Nonzero if packing structures as small as they'll go (incompatible with Hitachi's compiler) */
+ #define TARGET_PACKSTRUCT       (target_flags & PACKSTRUCT_BIT)
+ 
+@@ -184,6 +188,7 @@
+   {"r2",	( RETR2_BIT) },		\
+   {"shortaddr", ( SHORTADDR_BIT) },     \
+   {"bsr",       ( BSR_BIT) },    	\
++  {"early",	( EARLY_BIT) },		\
+   {"packstruct",( PACKSTRUCT_BIT) },    \
+   {"",   	TARGET_DEFAULT} 	\
+ }
+@@ -294,7 +299,7 @@
+ /* Number of bits which any structure or union's size must be a
+    multiple of.  Each structure or union's size is rounded up to a
+    multiple of this. */
+-#define STRUCTURE_SIZE_BOUNDARY (TARGET_PACKSTRUCT ? 8 : 32)
++#define STRUCTURE_SIZE_BOUNDARY (TARGET_EARLY && ! TARGET_PACKSTRUCT ? 32 : 8)
+ 
+ /* Set this nonzero if move instructions will actually fail to work
+    when given unaligned data.  */
+--- a/config/sh/sh.md
++++ b/config/sh/sh.md
+@@ -324,11 +324,10 @@
+ 
+ 
+ (define_insn ""
+-  [(set (reg:SI 0)
++  [(set (match_operand:SI 1 "register_operand" "=z")
+ 	(udiv:SI (reg:SI 4) (reg:SI 5)))
+    (clobber (reg:SI 18))
+    (clobber (reg:SI 17))
+-   (clobber (reg:SI 6))
+    (clobber (reg:SI 4))
+    (use (match_operand:SI 0 "register_operand" "r"))]
+   ""
+@@ -337,7 +336,7 @@
+    (set_attr "length" "4")
+    (set_attr "needs_delay_slot" "yes")])
+ 
+-(define_expand "udivsi3"
++(define_expand "udivsi3_early"
+   [(set (reg:SI 4) (match_operand:SI 1 "general_operand" "g"))
+    (set (reg:SI 5) (match_operand:SI 2 "general_operand" "g"))
+    (set (match_dup 3) (symbol_ref:SI "__udivsi3"))
+@@ -346,17 +345,38 @@
+ 			   (reg:SI 5)))
+ 	     (clobber (reg:SI 18))
+ 	     (clobber (reg:SI 17))
+-	     (clobber (reg:SI 6))
+ 	     (clobber (reg:SI 4))
+ 	     (use (match_dup 3))])
+    (set (match_operand:SI 0 "general_operand" "=g") 
+ 	(reg:SI 0))]
+   ""
+   "operands[3] = gen_reg_rtx(SImode);")
++
++(define_expand "udivsi3"
++  [(set (reg:SI 4) (match_operand:SI 1 "general_operand" "g"))
++   (set (reg:SI 5) (match_operand:SI 2 "general_operand" "g"))
++   (set (match_dup 3) (symbol_ref:SI "__udivsi3"))
++   (parallel[(set (match_operand:SI 0 "register_operand" "")
++		  (udiv:SI (reg:SI 4)
++			   (reg:SI 5)))
++	     (clobber (reg:SI 18))
++	     (clobber (reg:SI 17))
++	     (clobber (reg:SI 4))
++	     (use (match_dup 3))])]
++  ""
++  "
++{
++  if (TARGET_EARLY)
++    {
++      emit_insn (gen_udivsi3_early (operands[0], operands[1], operands[2]));
++      DONE;
++    }
++  operands[3] = gen_reg_rtx(SImode);
++}")
+ 
+ 
+ (define_insn ""
+-  [(set (reg:SI 0)
++  [(set (match_operand:SI 1 "register_operand" "=z")
+ 	(div:SI (reg:SI 4) (reg:SI 5)))
+    (clobber (reg:SI 18))
+    (clobber (reg:SI 17))
+@@ -370,7 +390,7 @@
+    (set_attr "length" "4")
+    (set_attr "needs_delay_slot" "yes")])
+ 
+-(define_expand "divsi3"
++(define_expand "divsi3_early"
+   [(set (reg:SI 4) (match_operand:SI 1 "general_operand" "g"))
+    (set (reg:SI 5) (match_operand:SI 2 "general_operand" "g"))
+    (set (match_dup 3) (symbol_ref:SI "__sdivsi3"))
+@@ -387,6 +407,30 @@
+ 	(reg:SI 0))]
+   ""
+   "operands[3] = gen_reg_rtx(SImode);")
++
++(define_expand "divsi3"
++  [(set (reg:SI 4) (match_operand:SI 1 "general_operand" "g"))
++   (set (reg:SI 5) (match_operand:SI 2 "general_operand" "g"))
++   (set (match_dup 3) (symbol_ref:SI "__sdivsi3"))
++   (parallel[(set (match_operand:SI 0 "register_operand" "")
++		  (div:SI (reg:SI 4)
++			   (reg:SI 5)))
++	     (clobber (reg:SI 18))
++	     (clobber (reg:SI 17))
++	     (clobber (reg:SI 1))
++	     (clobber (reg:SI 2))
++	     (clobber (reg:SI 3))
++	     (use (match_dup 3))])]
++  ""
++  "
++{
++  if (TARGET_EARLY)
++    {
++      emit_insn (gen_divsi3_early (operands[0], operands[1], operands[2]));
++      DONE;
++    }
++  operands[3] = gen_reg_rtx(SImode);
++}")
+ 	    
+ 
+ ;; -------------------------------------------------------------------------
