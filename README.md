@@ -21,8 +21,9 @@ of the disc during the build, so you can't build without one.
 
 ## State
 
-1,797 of the 1,880 functions in the game are C, and 654 of the 756 in the movie player. Most of the rest are library
-routines that were written in assembly. [docs/compiler.md](docs/compiler.md) says which and why.
+1,797 of the 1,880 functions in the game are C, and 654 of the 756 in the movie player. Most of the rest look like they
+were written in assembly to begin with, or in C with inline assembly. [docs/compiler.md](docs/compiler.md) has the
+details.
 
 GCC and newlib keep their original names. All other names are ours. A name like `func_06010210` or `D_060AB638` is just
 an address and means that we don't know yet what the function or variable is for.
